@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planos MittaBox</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Style for the active form tab */
+        .tab-active {
+            background-color: #f59e0b; /* Amber-500 */
+            color: white;
+            border-color: #f59e0b;
+        }
+        /* Style for the active menu tab */
+        .menu-tab-active {
+            border-color: #f59e0b;
+            color: #f59e0b;
+            background-color: #fffbeb;
+        }
+        /* Justify text */
+        .text-justify {
+            text-align: justify;
+        }
+        /* Hide number input arrows */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-zinc-100 text-zinc-800">
+
+    <!-- Hero Section with Image -->
+    <header class="relative h-96 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="relative z-10 flex flex-col items-center justify-center h-full text-white text-center p-4">
+            <h1 class="font-display text-5xl md:text-7xl font-bold">MittaBox</h1>
+            <p class="text-xl md:text-2xl mt-4 max-w-2xl text-justify">Sua alimentação saudável, prática e deliciosa. Entregue na sua porta.</p>
+        </div>
+    </header>
+
+    <!-- Plans Section -->
+    <main class="container mx-auto p-4 md:p-8 -mt-24 relative z-20">
+        <div class="text-center mb-12">
+             <h2 class="text-3xl md:text-4xl font-bold text-zinc-900">Nossos Planos</h2>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Fitness Card -->
+            <div class="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1480&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Prato Fitness com frango grelhado e vegetais" class="w-full h-48 object-cover">
+                <div class="p-8">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="bg-emerald-100 p-3 rounded-full"><i data-lucide="dumbbell" class="text-emerald-600"></i></div>
+                        <h3 class="text-2xl font-bold text-emerald-600">Plano Fitness</h3>
+                    </div>
+                    <p class="text-zinc-600 mb-6 text-justify">Foco em proteínas magras e carboidratos de baixo índice glicêmico para seus objetivos.</p>
+                </div>
+                <div class="bg-zinc-50 p-6 flex-grow">
+                     <h4 class="font-semibold text-zinc-700 mb-4">Ideal para:</h4>
+                    <ul class="space-y-2 text-sm text-zinc-600">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Ganho de massa muscular</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Performance nos treinos</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Alimentação balanceada</li>
+                    </ul>
+                </div>
+                <div class="p-8">
+                    <a href="#order-form" class="w-full text-center block bg-emerald-500 text-white font-bold py-3 px-6 rounded-lg hover:bg-emerald-600 transition-all shadow-md hover:shadow-lg">Pedir Agora</a>
+                </div>
+            </div>
+
+            <!-- Low Carb Card -->
+            <div class="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Prato Low Carb com salmão grelhado e aspargos" class="w-full h-48 object-cover">
+                <div class="p-8">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="bg-sky-100 p-3 rounded-full"><i data-lucide="leaf" class="text-sky-600"></i></div>
+                        <h3 class="text-2xl font-bold text-sky-600">Plano Low Carb</h3>
+                    </div>
+                    <p class="text-zinc-600 mb-6 text-justify">Refeições com carboidratos reduzidos, combinando proteínas e vegetais frescos.</p>
+                </div>
+                <div class="bg-zinc-50 p-6 flex-grow">
+                    <h4 class="font-semibold text-zinc-700 mb-4">Ideal para:</h4>
+                    <ul class="space-y-2 text-sm text-zinc-600">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-500"></i> Emagrecimento saudável</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-500"></i> Controle de glicemia</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-500"></i> Mais saciedade e bem-estar</li>
+                    </ul>
+                </div>
+                <div class="p-8">
+                     <a href="#order-form" class="w-full text-center block bg-sky-500 text-white font-bold py-3 px-6 rounded-lg hover:bg-sky-600 transition-all shadow-md hover:shadow-lg">Pedir Agora</a>
+                </div>
+            </div>
+
+            <!-- Vegan Card -->
+            <div class="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Prato Vegano colorido com diversos vegetais e grãos" class="w-full h-48 object-cover">
+                <div class="p-8">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="bg-purple-100 p-3 rounded-full"><i data-lucide="carrot" class="text-purple-600"></i></div>
+                        <h3 class="text-2xl font-bold text-purple-600">Plano Vegano</h3>
+                    </div>
+                    <p class="text-zinc-600 mb-6 text-justify">Pratos 100% vegetais, criativos e cheios de sabor, sem ingredientes de origem animal.</p>
+                </div>
+                <div class="bg-zinc-50 p-6 flex-grow">
+                    <h4 class="font-semibold text-zinc-700 mb-4">Ideal para:</h4>
+                    <ul class="space-y-2 text-sm text-zinc-600">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500"></i> Dieta baseada em plantas</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500"></i> Novas experiências de sabor</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500"></i> Refeições leves e nutritivas</li>
+                    </ul>
+                </div>
+                <div class="p-8">
+                    <a href="#order-form" class="w-full text-center block bg-purple-500 text-white font-bold py-3 px-6 rounded-lg hover:bg-purple-600 transition-all shadow-md hover:shadow-lg">Pedir Agora</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Daily Menu Section -->
+    <section id="single-order-menu" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-zinc-900">Cardápio do Dia (Pedidos Avulsos)</h2>
+                <p class="text-zinc-600 mt-2 max-w-3xl mx-auto text-justify">Escolha seus pratos favoritos e monte seu pedido como preferir. Nossas opções são preparadas diariamente com ingredientes frescos, garantindo o máximo de sabor e qualidade em cada refeição que chega até você.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Fitness Column -->
+                <div>
+                    <h3 class="text-2xl font-bold text-emerald-600 mb-6 text-center">Fitness</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg shadow-md">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-semibold text-zinc-800">Frango Grelhado com Batata Doce</h4>
+                                <p class="font-bold text-emerald-600 whitespace-nowrap">R$ 25,90</p>
+                            </div>
+                            <p class="text-sm text-zinc-500 mt-1">Acompanha brócolis ao vapor.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-md">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-semibold text-zinc-800">Tilápia Assada com Arroz Integral</h4>
+                                <p class="font-bold text-emerald-600 whitespace-nowrap">R$ 28,90</p>
+                            </div>
+                             <p class="text-sm text-zinc-500 mt-1">Acompanha mix de legumes.</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Low Carb Column -->
+                 <div>
+                    <h3 class="text-2xl font-bold text-sky-600 mb-6 text-center">Low Carb</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg shadow-md">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-semibold text-zinc-800">Salmão ao Molho de Maracujá</h4>
+                                <p class="font-bold text-sky-600 whitespace-nowrap">R$ 32,90</p>
+                            </div>
+                            <p class="text-sm text-zinc-500 mt-1">Acompanha purê de couve-flor.</p>
+                        </div>
+                         <div class="bg-white p-4 rounded-lg shadow-md">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-semibold text-zinc-800">Bife à Parmegiana Low Carb</h4>
+                                <p class="font-bold text-sky-600 whitespace-nowrap">R$ 29,90</p>
+                            </div>
+                             <p class="text-sm text-zinc-500 mt-1">Empanado na farinha de amêndoas, acompanha mix de folhas.</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Vegan Column -->
+                 <div>
+                    <h3 class="text-2xl font-bold text-purple-600 mb-6 text-center">Vegano</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg shadow-md">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-semibold text-zinc-800">Moqueca de Banana da Terra</h4>
+                                <p class="font-bold text-purple-600 whitespace-nowrap">R$ 27,90</p>
+                            </div>
+                            <p class="text-sm text-zinc-500 mt-1">Acompanha arroz de coco e farofa de dendê.</p>
+                        </div>
+                         <div class="bg-white p-4 rounded-lg shadow-md">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-semibold text-zinc-800">Strogonoff de Palmito</h4>
+                                <p class="font-bold text-purple-600 whitespace-nowrap">R$ 26,90</p>
+                            </div>
+                             <p class="text-sm text-zinc-500 mt-1">Acompanha batata palha de mandioquinha.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Monthly Menu Section -->
+    <section id="detailed-menu" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-zinc-900">Cardápio e Preços (Planos Mensais)</h2>
+                <p class="text-zinc-600 mt-2 max-w-3xl mx-auto text-justify">Confira os combos da assinatura e escolha seu preferido. Com nossos planos, você garante praticidade e uma dieta equilibrada durante todo o mês, recebendo suas refeições congeladas e prontas para o consumo.</p>
+            </div>
+            
+            <div class="max-w-6xl mx-auto bg-zinc-50 rounded-2xl p-4 md:p-8">
+                 <!-- Menu Navigation Tabs -->
+                <div class="flex flex-col sm:flex-row justify-center border-b border-zinc-200 mb-8 gap-2">
+                    <button class="menu-tab-button menu-tab-active font-semibold py-3 px-6 rounded-t-lg border-b-2 transition" data-target="menu-fitness">Fitness</button>
+                    <button class="menu-tab-button font-semibold py-3 px-6 text-zinc-500 border-b-2 border-transparent transition" data-target="menu-low-carb">Low Carb</button>
+                    <button class="menu-tab-button font-semibold py-3 px-6 text-zinc-500 border-b-2 border-transparent transition" data-target="menu-vegano">Vegano</button>
+                </div>
+
+                <!-- Fitness Menu -->
+                <div id="menu-fitness" class="menu-panel grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-emerald-500 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-zinc-800">1 – Essencial</h4>
+                            <p class="text-sm text-zinc-600 mb-4 text-justify"><b>Pratos:</b> Filé de frango grelhado, Carne moída com batata, Frango cozido. <b>Acompanha:</b> Arroz de brócolis, Legumes, Purê fit. <b>Salada:</b> Folhas verdes.</p>
+                        </div>
+                        <div class="text-sm text-zinc-700 mt-4">
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">14 Refeições:</span><span>R$ 217,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">20 Refeições:</span><span>R$ 310,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-emerald-600"><span class="font-semibold">30 Refeições:</span><span>R$ 441,75</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-emerald-600"><span class="font-semibold">40 Refeições:</span><span>R$ 558,00</span></div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-emerald-500 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-zinc-800">2 – Proteínas Variadas</h4>
+                            <p class="text-sm text-zinc-600 mb-4 text-justify"><b>Pratos:</b> Filé de peixe, Lombo suíno, Quibe de quinoa. <b>Acompanha:</b> Batata-doce, Abobrinha refogada. <b>Salada:</b> Repolho, Tropical.</p>
+                        </div>
+                         <div class="text-sm text-zinc-700 mt-4">
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">14 Refeições:</span><span>R$ 224,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">20 Refeições:</span><span>R$ 320,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-emerald-600"><span class="font-semibold">30 Refeições:</span><span>R$ 456,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-emerald-600"><span class="font-semibold">40 Refeições:</span><span>R$ 576,00</span></div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-emerald-500 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-zinc-800">3 – Equilíbrio Total</h4>
+                            <p class="text-sm text-zinc-600 mb-4 text-justify"><b>Pratos:</b> Omelete de forno, Filé suíno c/ laranja. <b>Acompanha:</b> Macarrão integral, Couve. <b>Salada:</b> Abacate com milho.</p>
+                        </div>
+                         <div class="text-sm text-zinc-700 mt-4">
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">14 Refeições:</span><span>R$ 231,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">20 Refeições:</span><span>R$ 330,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-emerald-600"><span class="font-semibold">30 Refeições:</span><span>R$ 470,25</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-emerald-600"><span class="font-semibold">40 Refeições:</span><span>R$ 594,00</span></div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-emerald-500 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-zinc-800">4 – Premium</h4>
+                            <p class="text-sm text-zinc-600 mb-4 text-justify"><b>Pratos:</b> Strogonoff light, Lasanha de berinjela. <b>Acompanha:</b> Legumes salteados, Arroz de brócolis. <b>Salada:</b> Caesar.</p>
+                        </div>
+                         <div class="text-sm text-zinc-700 mt-4">
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">14 Refeições:</span><span>R$ 245,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">20 Refeições:</span><span>R$ 350,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-emerald-600"><span class="font-semibold">30 Refeições:</span><span>R$ 498,75</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-emerald-600"><span class="font-semibold">40 Refeições:</span><span>R$ 630,00</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Low Carb Menu -->
+                <div id="menu-low-carb" class="menu-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-sky-500 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-zinc-800">1 – Essencial</h4>
+                            <p class="text-sm text-zinc-600 mb-4 text-justify"><b>Pratos:</b> Frango c/ vinagrete, Carne de panela. <b>Acompanha:</b> Arroz e purê de couve-flor. <b>Salada:</b> Verde com tomate, Escarola.</p>
+                        </div>
+                        <div class="text-sm text-zinc-700 mt-4">
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">14 Refeições:</span><span>R$ 224,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">20 Refeições:</span><span>R$ 320,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-sky-600"><span class="font-semibold">30 Refeições:</span><span>R$ 456,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-sky-600"><span class="font-semibold">40 Refeições:</span><span>R$ 576,00</span></div>
+                        </div>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-sky-500 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-zinc-800">2 – Proteínas Variadas</h4>
+                            <p class="text-sm text-zinc-600 mb-4 text-justify"><b>Pratos:</b> Salmão assado, Filé de peixe c/ limão. <b>Acompanha:</b> Abóbora assada, Shimeji. <b>Salada:</b> Rúcula com cottage.</p>
+                        </div>
+                         <div class="text-sm text-zinc-700 mt-4">
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">14 Refeições:</span><span>R$ 238,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">20 Refeições:</span><span>R$ 340,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-sky-600"><span class="font-semibold">30 Refeições:</span><span>R$ 484,50</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-sky-600"><span class="font-semibold">40 Refeições:</span><span>R$ 612,00</span></div>
+                        </div>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-sky-500 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-zinc-800">3 – Equilíbrio</h4>
+                            <p class="text-sm text-zinc-600 mb-4 text-justify"><b>Pratos:</b> Frango c/ shitake, Moqueca de ovos. <b>Acompanha:</b> Ratatouille, Berinjela sauté. <b>Salada:</b> Folhas com manga.</p>
+                        </div>
+                         <div class="text-sm text-zinc-700 mt-4">
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">14 Refeições:</span><span>R$ 245,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">20 Refeições:</span><span>R$ 350,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-sky-600"><span class="font-semibold">30 Refeições:</span><span>R$ 498,75</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-sky-600"><span class="font-semibold">40 Refeições:</span><span>R$ 630,00</span></div>
+                        </div>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-sky-500 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-zinc-800">4 – Premium</h4>
+                            <p class="text-sm text-zinc-600 mb-4 text-justify"><b>Pratos:</b> Moqueca de peixe, Truta c/ amêndoas. <b>Acompanha:</b> Purê de couve-flor, Palmito pupunha. <b>Salada:</b> Macarrão de abobrinha.</p>
+                        </div>
+                         <div class="text-sm text-zinc-700 mt-4">
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">14 Refeições:</span><span>R$ 259,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">20 Refeições:</span><span>R$ 370,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-sky-600"><span class="font-semibold">30 Refeições:</span><span>R$ 527,25</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-sky-600"><span class="font-semibold">40 Refeições:</span><span>R$ 666,00</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vegan Menu -->
+                <div id="menu-vegano" class="menu-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-zinc-800">1 – Essencial Vegano</h4>
+                            <p class="text-sm text-zinc-600 mb-4 text-justify"><b>Pratos:</b> Feijoada vegana, Strogonoff de berinjela. <b>Acompanha:</b> Arroz integral, Purê de batata-doce. <b>Salada:</b> Verde c/ tomate.</p>
+                        </div>
+                        <div class="text-sm text-zinc-700 mt-4">
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">14 Refeições:</span><span>R$ 252,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">20 Refeições:</span><span>R$ 360,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-purple-600"><span class="font-semibold">30 Refeições:</span><span>R$ 513,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-purple-600"><span class="font-semibold">40 Refeições:</span><span>R$ 648,00</span></div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-zinc-800">2 – Proteínas Variadas</h4>
+                            <p class="text-sm text-zinc-600 mb-4 text-justify"><b>Pratos:</b> Bolo de lentilha, Tofu grelhado, Kafta. <b>Acompanha:</b> Abóbora assada, Brócolis. <b>Salada:</b> Alface c/ palmito.</p>
+                        </div>
+                        <div class="text-sm text-zinc-700 mt-4">
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">14 Refeições:</span><span>R$ 266,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">20 Refeições:</span><span>R$ 380,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-purple-600"><span class="font-semibold">30 Refeições:</span><span>R$ 541,50</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-purple-600"><span class="font-semibold">40 Refeições:</span><span>R$ 684,00</span></div>
+                        </div>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-zinc-800">3 – Equilíbrio Vegano</h4>
+                            <p class="text-sm text-zinc-600 mb-4 text-justify"><b>Pratos:</b> Curry de legumes, Bacalhoada vegana. <b>Acompanha:</b> Ratatouille, Berinjela sauté. <b>Salada:</b> Folhas com manga.</p>
+                        </div>
+                        <div class="text-sm text-zinc-700 mt-4">
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">14 Refeições:</span><span>R$ 273,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">20 Refeições:</span><span>R$ 390,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-purple-600"><span class="font-semibold">30 Refeições:</span><span>R$ 555,75</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-purple-600"><span class="font-semibold">40 Refeições:</span><span>R$ 702,00</span></div>
+                        </div>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-zinc-800">4 – Premium Vegano</h4>
+                            <p class="text-sm text-zinc-600 mb-4 text-justify"><b>Pratos:</b> Nhoque de batata, Lasanha de espinafre. <b>Acompanha:</b> Purê de couve-flor, Batata rosti. <b>Salada:</b> Macarrão de abobrinha.</p>
+                        </div>
+                        <div class="text-sm text-zinc-700 mt-4">
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">14 Refeições:</span><span>R$ 287,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1"><span class="font-semibold">20 Refeições:</span><span>R$ 410,00</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-purple-600"><span class="font-semibold">30 Refeições:</span><span>R$ 584,25</span></div>
+                            <div class="flex justify-between border-t border-zinc-200 py-1 text-purple-600"><span class="font-semibold">40 Refeições:</span><span>R$ 738,00</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forms Section -->
+    <section id="order-form" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-zinc-900">Faça seu Pedido Agora</h2>
+                <p class="text-zinc-600 mt-2 max-w-3xl mx-auto text-justify">É rápido, fácil e o primeiro passo para uma vida mais saudável. Preencha seus dados, escolha suas refeições e agende a entrega. Nós cuidamos do resto!</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-4 md:p-8">
+                <!-- Form Navigation Tabs -->
+                <div class="flex border-b-2 border-zinc-200 mb-6">
+                    <button id="single-order-tab" class="tab-button tab-active flex-1 py-3 px-4 font-semibold text-zinc-700 border-b-2 transition-colors duration-300">Pedido Avulso</button>
+                    <button id="monthly-plan-tab" class="tab-button flex-1 py-3 px-4 font-semibold text-zinc-500 border-b-2 border-transparent transition-colors duration-300">Assinatura Mensal</button>
+                </div>
+
+                <!-- Single Order Form -->
+                <form id="single-order-form" class="form-panel space-y-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-4 border-l-4 border-amber-500 pl-3">1. Suas Informações</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label for="s-name" class="block text-sm font-medium text-zinc-600 mb-1">Nome Completo</label><input type="text" id="s-name" class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500" required></div>
+                            <div><label for="s-whatsapp" class="block text-sm font-medium text-zinc-600 mb-1">WhatsApp</label><input type="tel" id="s-whatsapp" placeholder="(99) 99999-9999" class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500" required></div>
+                        </div>
+                        <div class="mt-4"><label for="s-address" class="block text-sm font-medium text-zinc-600 mb-1">Endereço de Entrega</label><input type="text" id="s-address" placeholder="Rua, Número, Bairro, CEP e Cidade" class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500" required></div>
+                         <div class="mt-4"><label for="s-reference" class="block text-sm font-medium text-zinc-600 mb-1">Ponto de Referência (opcional)</label><input type="text" id="s-reference" class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-4 border-l-4 border-amber-500 pl-3">2. Monte seu Pedido</h3>
+                        <div id="s-menu-items" class="space-y-4">
+                            <!-- Menu items -->
+                            <div class="menu-item p-4 border border-zinc-200 rounded-lg" data-price="25.90">
+                                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                                    <div>
+                                        <h4 class="font-semibold text-zinc-800">Frango Grelhado com Batata Doce</h4>
+                                        <p class="text-sm text-zinc-500">Fitness - R$ 25,90</p>
+                                    </div>
+                                    <div class="flex items-center gap-2 mt-2 sm:mt-0">
+                                        <button type="button" class="quantity-btn minus-btn bg-zinc-200 hover:bg-zinc-300 rounded-full w-8 h-8 font-bold">-</button>
+                                        <input type="number" class="quantity-input w-12 text-center border-zinc-300 border rounded-lg" value="0" min="0">
+                                        <button type="button" class="quantity-btn plus-btn bg-zinc-200 hover:bg-zinc-300 rounded-full w-8 h-8 font-bold">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="menu-item p-4 border border-zinc-200 rounded-lg" data-price="28.90">
+                                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                                    <div>
+                                        <h4 class="font-semibold text-zinc-800">Tilápia Assada com Arroz Integral</h4>
+                                        <p class="text-sm text-zinc-500">Fitness - R$ 28,90</p>
+                                    </div>
+                                    <div class="flex items-center gap-2 mt-2 sm:mt-0">
+                                        <button type="button" class="quantity-btn minus-btn bg-zinc-200 hover:bg-zinc-300 rounded-full w-8 h-8 font-bold">-</button>
+                                        <input type="number" class="quantity-input w-12 text-center border-zinc-300 border rounded-lg" value="0" min="0">
+                                        <button type="button" class="quantity-btn plus-btn bg-zinc-200 hover:bg-zinc-300 rounded-full w-8 h-8 font-bold">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="menu-item p-4 border border-zinc-200 rounded-lg" data-price="32.90">
+                                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                                    <div>
+                                        <h4 class="font-semibold text-zinc-800">Salmão ao Molho de Maracujá</h4>
+                                        <p class="text-sm text-zinc-500">Low Carb - R$ 32,90</p>
+                                    </div>
+                                    <div class="flex items-center gap-2 mt-2 sm:mt-0">
+                                        <button type="button" class="quantity-btn minus-btn bg-zinc-200 hover:bg-zinc-300 rounded-full w-8 h-8 font-bold">-</button>
+                                        <input type="number" class="quantity-input w-12 text-center border-zinc-300 border rounded-lg" value="0" min="0">
+                                        <button type="button" class="quantity-btn plus-btn bg-zinc-200 hover:bg-zinc-300 rounded-full w-8 h-8 font-bold">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="menu-item p-4 border border-zinc-200 rounded-lg" data-price="29.90">
+                                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                                    <div>
+                                        <h4 class="font-semibold text-zinc-800">Bife à Parmegiana Low Carb</h4>
+                                        <p class="text-sm text-zinc-500">Low Carb - R$ 29,90</p>
+                                    </div>
+                                    <div class="flex items-center gap-2 mt-2 sm:mt-0">
+                                        <button type="button" class="quantity-btn minus-btn bg-zinc-200 hover:bg-zinc-300 rounded-full w-8 h-8 font-bold">-</button>
+                                        <input type="number" class="quantity-input w-12 text-center border-zinc-300 border rounded-lg" value="0" min="0">
+                                        <button type="button" class="quantity-btn plus-btn bg-zinc-200 hover:bg-zinc-300 rounded-full w-8 h-8 font-bold">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="menu-item p-4 border border-zinc-200 rounded-lg" data-price="27.90">
+                                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                                    <div>
+                                        <h4 class="font-semibold text-zinc-800">Moqueca de Banana da Terra</h4>
+                                        <p class="text-sm text-zinc-500">Vegano - R$ 27,90</p>
+                                    </div>
+                                    <div class="flex items-center gap-2 mt-2 sm:mt-0">
+                                        <button type="button" class="quantity-btn minus-btn bg-zinc-200 hover:bg-zinc-300 rounded-full w-8 h-8 font-bold">-</button>
+                                        <input type="number" class="quantity-input w-12 text-center border-zinc-300 border rounded-lg" value="0" min="0">
+                                        <button type="button" class="quantity-btn plus-btn bg-zinc-200 hover:bg-zinc-300 rounded-full w-8 h-8 font-bold">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="menu-item p-4 border border-zinc-200 rounded-lg" data-price="26.90">
+                                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                                    <div>
+                                        <h4 class="font-semibold text-zinc-800">Strogonoff de Palmito</h4>
+                                        <p class="text-sm text-zinc-500">Vegano - R$ 26,90</p>
+                                    </div>
+                                    <div class="flex items-center gap-2 mt-2 sm:mt-0">
+                                        <button type="button" class="quantity-btn minus-btn bg-zinc-200 hover:bg-zinc-300 rounded-full w-8 h-8 font-bold">-</button>
+                                        <input type="number" class="quantity-input w-12 text-center border-zinc-300 border rounded-lg" value="0" min="0">
+                                        <button type="button" class="quantity-btn plus-btn bg-zinc-200 hover:bg-zinc-300 rounded-full w-8 h-8 font-bold">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-4 border-l-4 border-amber-500 pl-3">3. Pagamento e Entrega</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                 <label for="s-payment" class="block text-sm font-medium text-zinc-600 mb-1">Forma de Pagamento</label>
+                                 <select id="s-payment" class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500" required>
+                                     <option>Pix</option>
+                                     <option>Cartão de Crédito na Entrega</option>
+                                     <option>Cartão de Débito na Entrega</option>
+                                     <option>Dinheiro (precisa de troco para quanto?)</option>
+                                 </select>
+                            </div>
+                             <div>
+                                <label for="s-delivery-window" class="block text-sm font-medium text-zinc-600 mb-1">Janela de Entrega</label>
+                                <select id="s-delivery-window" class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500" required>
+                                    <option value="" disabled selected>Escolha um horário</option>
+                                    <option>Manhã (08h às 10h)</option>
+                                    <option>Meio-dia (12h às 14h)</option>
+                                    <option>Noite (18h às 20h)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-4"><label for="s-notes" class="block text-sm font-medium text-zinc-600 mb-1">Observações (opcional)</label><textarea id="s-notes" rows="3" placeholder="Ex: tirar a cebola, entregar sem campainha..." class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500"></textarea></div>
+                    </div>
+                    <div class="text-right border-t pt-6">
+                        <p class="text-2xl font-bold text-zinc-800">Total: <span id="s-total">R$ 0,00</span></p>
+                        <button type="submit" class="mt-4 w-full sm:w-auto bg-amber-500 text-white font-bold py-3 px-8 rounded-lg hover:bg-amber-600 transition-all shadow-md hover:shadow-lg text-lg">Enviar Pedido via WhatsApp</button>
+                    </div>
+                </form>
+
+                <!-- Monthly Plan Form -->
+                <form id="monthly-plan-form" class="form-panel hidden space-y-8">
+                     <div>
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-4 border-l-4 border-amber-500 pl-3">1. Suas Informações</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label for="m-name" class="block text-sm font-medium text-zinc-600 mb-1">Nome Completo</label><input type="text" id="m-name" class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500" required></div>
+                            <div><label for="m-whatsapp" class="block text-sm font-medium text-zinc-600 mb-1">WhatsApp</label><input type="tel" id="m-whatsapp" placeholder="(99) 99999-9999" class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500" required></div>
+                        </div>
+                        <div class="mt-4"><label for="m-address" class="block text-sm font-medium text-zinc-600 mb-1">Endereço de Entrega</label><input type="text" id="m-address" placeholder="Rua, Número, Bairro, CEP e Cidade" class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500" required></div>
+                         <div class="mt-4"><label for="m-reference" class="block text-sm font-medium text-zinc-600 mb-1">Ponto de Referência (opcional)</label><input type="text" id="m-reference" class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-4 border-l-4 border-amber-500 pl-3">2. Escolha seu Plano</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                             <div>
+                                 <label for="m-plan-type" class="block text-sm font-medium text-zinc-600 mb-1">Tipo de Plano</p>
+                                 <select id="m-plan-type" class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500" required>
+                                     <option>Fitness</option>
+                                     <option>Low Carb</option>
+                                     <option>Vegano</option>
+                                 </select>
+                            </div>
+                             <div>
+                                 <label for="m-menu-choice" class="block text-sm font-medium text-zinc-600 mb-1">Opção do Cardápio</p>
+                                 <select id="m-menu-choice" class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500" required>
+                                     <option>1 – Essencial</option>
+                                     <option>2 – Proteínas Variadas</option>
+                                     <option>3 – Equilíbrio</option>
+                                     <option>4 – Premium</option>
+                                 </select>
+                            </div>
+                             <div>
+                                 <label for="m-meal-quantity" class="block text-sm font-medium text-zinc-600 mb-1">Quantidade de Refeições</p>
+                                 <select id="m-meal-quantity" class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500" required>
+                                     <option>14 Refeições</option>
+                                     <option>20 Refeições</option>
+                                     <option>30 Refeições</option>
+                                     <option>40 Refeições</option>
+                                 </select>
+                            </div>
+                        </div>
+                    </div>
+                     <div>
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-4 border-l-4 border-amber-500 pl-3">3. Pagamento e Entrega</h3>
+                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                             <div>
+                                 <label for="m-payment" class="block text-sm font-medium text-zinc-600 mb-1">Forma de Pagamento</p>
+                                 <select id="m-payment" class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500" required>
+                                     <option>Pix Mensal</option>
+                                     <option>Link de Pagamento (Cartão de Crédito)</option>
+                                 </select>
+                            </div>
+                             <div>
+                                <label for="m-delivery-window" class="block text-sm font-medium text-zinc-600 mb-1">Janela de Entrega Preferencial</label>
+                                <select id="m-delivery-window" class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500" required>
+                                    <option value="" disabled selected>Escolha um horário</option>
+                                    <option>Manhã (08h às 10h)</option>
+                                    <option>Meio-dia (12h às 14h)</option>
+                                    <option>Noite (18h às 20h)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-4"><label for="m-notes" class="block text-sm font-medium text-zinc-600 mb-1">Observações (restrições alimentares, etc)</label><textarea id="m-notes" rows="3" placeholder="Ex: alergia a camarão, preferência por entrega na parte da manhã..." class="w-full p-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-amber-500"></textarea></div>
+                    </div>
+                     <div class="text-right border-t pt-6">
+                         <p class="text-zinc-600 text-base mb-2">O valor final será confirmado via WhatsApp.</p>
+                        <button type="submit" class="w-full sm:w-auto bg-amber-500 text-white font-bold py-3 px-8 rounded-lg hover:bg-amber-600 transition-all shadow-md hover:shadow-lg text-lg">Contratar Plano via WhatsApp</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-800 text-white">
+        <div class="container mx-auto py-8 px-4 text-center">
+            <h3 class="font-display text-3xl">MittaBox</h3>
+            <p class="text-zinc-400 mt-2">Alimentação saudável e prática para sua rotina.</p>
+            <div class="flex justify-center gap-6 mt-6">
+                <a href="#" class="text-zinc-300 hover:text-amber-400"><i data-lucide="instagram"></i></a>
+                <a href="#" class="text-zinc-300 hover:text-amber-400"><i data-lucide="facebook"></i></a>
+                <a href="#" class="text-zinc-300 hover:text-amber-400"><i data-lucide="whatsapp"></i></a>
+            </div>
+            <p class="text-zinc-500 text-sm mt-8">&copy; 2025 MittaBox. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Lucide icons
+            lucide.createIcons();
+
+            // --- Menu Tab Functionality ---
+            const menuTabButtons = document.querySelectorAll('.menu-tab-button');
+            const menuPanels = document.querySelectorAll('.menu-panel');
+
+            menuTabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Reset all buttons
+                    menuTabButtons.forEach(btn => {
+                        btn.classList.remove('menu-tab-active');
+                        btn.classList.add('text-zinc-500', 'border-transparent');
+                    });
+                    
+                    // Activate clicked button
+                    button.classList.add('menu-tab-active');
+                    button.classList.remove('text-zinc-500', 'border-transparent');
+                    
+                    // Hide all panels
+                    menuPanels.forEach(panel => {
+                        panel.classList.add('hidden');
+                    });
+
+                    // Show target panel
+                    const targetPanelId = button.getAttribute('data-target');
+                    const targetPanel = document.getElementById(targetPanelId);
+                    if (targetPanel) {
+                        targetPanel.classList.remove('hidden');
+                    }
+                });
+            });
+
+
+            // --- Form Tab Functionality ---
+            const formTabButtons = document.querySelectorAll('.tab-button');
+            
+            formTabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Reset all buttons
+                    formTabButtons.forEach(btn => btn.classList.remove('tab-active'));
+                    // Activate clicked button
+                    button.classList.add('tab-active');
+                    
+                    // Show/hide forms
+                    if (button.id === 'single-order-tab') {
+                        document.getElementById('single-order-form').classList.remove('hidden');
+                        document.getElementById('monthly-plan-form').classList.add('hidden');
+                    } else {
+                        document.getElementById('single-order-form').classList.add('hidden');
+                        document.getElementById('monthly-plan-form').classList.remove('hidden');
+                    }
+                });
+            });
+
+            // --- Single Order Form: Quantity and Total Calculation ---
+            const singleOrderForm = document.getElementById('single-order-form');
+            const menuItemsContainer = document.getElementById('s-menu-items');
+            const totalDisplay = document.getElementById('s-total');
+
+            const calculateTotal = () => {
+                let total = 0;
+                const menuItems = menuItemsContainer.querySelectorAll('.menu-item');
+                menuItems.forEach(item => {
+                    const price = parseFloat(item.dataset.price);
+                    const quantity = parseInt(item.querySelector('.quantity-input').value);
+                    total += price * quantity;
+                });
+                totalDisplay.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+            };
+            
+            menuItemsContainer.addEventListener('click', (e) => {
+                const target = e.target;
+                if (target.classList.contains('quantity-btn')) {
+                    const input = target.closest('.flex').querySelector('.quantity-input');
+                    let value = parseInt(input.value);
+                    if (target.classList.contains('plus-btn')) {
+                        value++;
+                    } else if (target.classList.contains('minus-btn') && value > 0) {
+                        value--;
+                    }
+                    input.value = value;
+                    calculateTotal();
+                }
+            });
+            
+             menuItemsContainer.addEventListener('input', (e) => {
+                if (e.target.classList.contains('quantity-input')) {
+                     if (parseInt(e.target.value) < 0 || e.target.value === '') {
+                         e.target.value = 0;
+                     }
+                     calculateTotal();
+                }
+            });
+
+            // --- Form Submission to WhatsApp ---
+            const whatsappNumber = '5511999999999'; // <-- SUBSTITUA PELO SEU NÚMERO DE WHATSAPP
+
+            // Single Order Submission
+            singleOrderForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                let message = `Olá, gostaria de fazer um *Pedido Avulso*! 🥳\n\n`;
+                message += `*Nome:* ${document.getElementById('s-name').value}\n`;
+                message += `*WhatsApp:* ${document.getElementById('s-whatsapp').value}\n`;
+                message += `*Endereço:* ${document.getElementById('s-address').value}\n`;
+                const reference = document.getElementById('s-reference').value;
+                if(reference) message += `*Referência:* ${reference}\n`;
+                
+                message += `\n*Meu Pedido:*\n`;
+                let hasItems = false;
+                menuItemsContainer.querySelectorAll('.menu-item').forEach(item => {
+                    const quantity = parseInt(item.querySelector('.quantity-input').value);
+                    if (quantity > 0) {
+                        hasItems = true;
+                        const name = item.querySelector('h4').textContent;
+                        message += `- ${quantity}x ${name}\n`;
+                    }
+                });
+
+                if (!hasItems) {
+                    alert('Você precisa adicionar pelo menos um item ao seu pedido.');
+                    return;
+                }
+
+                message += `\n*Forma de Pagamento:* ${document.getElementById('s-payment').value}\n`;
+                message += `*Janela de Entrega:* ${document.getElementById('s-delivery-window').value}\n`;
+                const notes = document.getElementById('s-notes').value;
+                if(notes) message += `*Observações:* ${notes}\n`;
+
+                message += `\n*Total:* ${totalDisplay.textContent}`;
+                
+                const encodedMessage = encodeURIComponent(message);
+                window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+            });
+
+            // Monthly Plan Submission
+            const monthlyPlanForm = document.getElementById('monthly-plan-form');
+            monthlyPlanForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                let message = `Olá! Tenho interesse em uma *Assinatura Mensal*! 🥗\n\n`;
+                message += `*Nome:* ${document.getElementById('m-name').value}\n`;
+                message += `*WhatsApp:* ${document.getElementById('m-whatsapp').value}\n`;
+                message += `*Endereço:* ${document.getElementById('m-address').value}\n`;
+                const reference = document.getElementById('m-reference').value;
+                if(reference) message += `*Referência:* ${reference}\n`;
+
+                message += `\n*Plano Escolhido:*\n`;
+                message += `- *Tipo:* ${document.getElementById('m-plan-type').value}\n`;
+                message += `- *Cardápio:* ${document.getElementById('m-menu-choice').value}\n`;
+                message += `- *Quantidade:* ${document.getElementById('m-meal-quantity').value}\n`;
+
+                message += `\n*Forma de Pagamento:* ${document.getElementById('m-payment').value}\n`;
+                message += `*Janela de Entrega Preferencial:* ${document.getElementById('m-delivery-window').value}\n`;
+                const notes = document.getElementById('m-notes').value;
+                if(notes) message += `*Observações:* ${notes}\n`;
+
+                message += `\nAguardando o valor final e as instruções para pagamento. Obrigado!`;
+
+                const encodedMessage = encodeURIComponent(message);
+                window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+            });
+        });
+    </script>
+
+</body>
+</html>
